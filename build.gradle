@@ -47,24 +47,23 @@ sourceSets.main.resources {
 dependencies {
     implementation "net.neoforged:neoforge:${project.neoforge}"
     implementation("maven.modrinth:blueprint:5JOCYuQM")
-    compileOnly("maven.modrinth:tree-physics:nRQrvQIW")
-    compileOnly("maven.modrinth:sable:fg9dTRz9")
+
     compileOnly("maven.modrinth:spawn-mod:OgmUYgeL")
     compileOnly("maven.modrinth:teallib:lZTBRemW")
     compileOnly("maven.modrinth:no-mans-land:rMdXmqSX")
     compileOnly("maven.modrinth:biolith:byVGeYWw")
-    compileOnly("maven.modrinth:upgrade-aquatic:3ZycbXog")
 
     runtimeOnly("maven.modrinth:spawn-mod:OgmUYgeL")
     runtimeOnly("maven.modrinth:teallib:lZTBRemW")
-//    runtimeOnly("maven.modrinth:tree-physics:nRQrvQIW")
-//    runtimeOnly("maven.modrinth:sable:fg9dTRz9")
     runtimeOnly("maven.modrinth:no-mans-land:rMdXmqSX")
     runtimeOnly("maven.modrinth:biolith:byVGeYWw")
     runtimeOnly("maven.modrinth:field-guide:ho5SFnTM")
     runtimeOnly("maven.modrinth:immersive-overlays:kDjRuKf1")
     runtimeOnly("maven.modrinth:item-descriptions:3MvmAqB5")
     runtimeOnly("maven.modrinth:farmers-delight:GbNuOZ4S")
+
+//    runtimeOnly("maven.modrinth:tree-physics:nRQrvQIW")
+//    runtimeOnly("maven.modrinth:sable:fg9dTRz9")
 
     compileOnly("mezz.jei:jei-${project.mc_version}-neoforge-api:${project.jei}")
     runtimeOnly("mezz.jei:jei-${project.mc_version}-neoforge:${project.jei}")

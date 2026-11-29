@@ -1,6 +1,8 @@
+
 package com.davigj.going_coastal.common.levelgen.feature.treedecorators;
 
-import com.davigj.going_coastal.core.other.GCBlockTags;
+import com.davigj.going_coastal.core.other.tags.GCBiomeTags;
+import com.davigj.going_coastal.core.other.tags.GCBlockTags;
 import com.davigj.going_coastal.core.registry.GCFeatures;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -8,47 +10,54 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectListIterator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.LevelSimulatedReader;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 
 public class CrabgrassPatchDecorator extends TreeDecorator {
-    public static final MapCodec<CrabgrassPatchDecorator> CODEC = RecordCodecBuilder.mapCodec((codec) -> {
-        return codec.group(BlockStateProvider.CODEC.fieldOf("block_provider").forGetter((instance) -> {
-            return instance.blockProvider;
-        })).apply(codec, CrabgrassPatchDecorator::new);
-    });
-    private final BlockStateProvider blockProvider;
+    public static final MapCodec<CrabgrassPatchDecorator> CODEC = RecordCodecBuilder.mapCodec(codec ->
+            codec.group(
+                    BlockStateProvider.CODEC.fieldOf("normal_provider").forGetter(instance -> instance.normalProvider),
+                    BlockStateProvider.CODEC.fieldOf("coastal_provider").forGetter(instance -> instance.coastalProvider)
+            ).apply(codec, CrabgrassPatchDecorator::new));
 
-    public CrabgrassPatchDecorator(BlockStateProvider blockProvider) {
-        this.blockProvider = blockProvider;
+    private final BlockStateProvider normalProvider;
+    private final BlockStateProvider coastalProvider;
+
+    public CrabgrassPatchDecorator(BlockStateProvider normalProvider, BlockStateProvider coastalProvider) {
+        this.normalProvider = normalProvider;
+        this.coastalProvider = coastalProvider;
     }
 
     public void place(TreeDecorator.Context context) {
-        LevelSimulatedReader level = context.level();
+        WorldGenLevel level = (WorldGenLevel) context.level();
         RandomSource random = context.random();
         BlockPos pos = getLowestBlockPos(context.logs());
 
-        for(int j = 0; j < 84; ++j) {
-            BlockPos offsetPos = pos.offset(random.nextInt(6) - random.nextInt(6), random.nextInt(4) - random.nextInt(4), random.nextInt(6) - random.nextInt(6));
-            if (level.isStateAtPosition(offsetPos.below(), (state) -> {
-                return state.is(GCBlockTags.CRABGRASS_MAY_PLACE_ON);
-            })) {
+        var biome = level.getBiome(pos);
+        BlockStateProvider provider = biome.is(GCBiomeTags.HAS_COASTAL_CRABGRASS_DECOR) ? this.coastalProvider : this.normalProvider;
+
+        for (int j = 0; j < 84; ++j) {
+            BlockPos offsetPos = pos.offset(random.nextInt(6) - random.nextInt(6),
+                    random.nextInt(4) - random.nextInt(4),
+                    random.nextInt(6) - random.nextInt(6));
+
+            if (level.isStateAtPosition(offsetPos.below(), state ->
+                    state.is(GCBlockTags.CRABGRASS_MAY_PLACE_ON))) {
                 if (context.isAir(offsetPos)) {
-                    context.setBlock(offsetPos, this.blockProvider.getState(random, offsetPos));
+                    context.setBlock(offsetPos, provider.getState(random, offsetPos));
                 }
             }
         }
-
     }
 
     public static BlockPos getLowestBlockPos(ObjectArrayList<BlockPos> positions) {
-        BlockPos lowest = (BlockPos)positions.get(0);
-        ObjectListIterator var2 = positions.iterator();
+        BlockPos lowest = positions.get(0);
+        ObjectListIterator<BlockPos> iterator = positions.iterator();
 
-        while(var2.hasNext()) {
-            BlockPos pos = (BlockPos)var2.next();
+        while (iterator.hasNext()) {
+            BlockPos pos = iterator.next();
             if (pos.getY() < lowest.getY()) {
                 lowest = pos;
             }
@@ -58,6 +67,6 @@ public class CrabgrassPatchDecorator extends TreeDecorator {
     }
 
     protected TreeDecoratorType<?> type() {
-        return (TreeDecoratorType) GCFeatures.CRABGRASS_PATCH.get();
+        return GCFeatures.CRABGRASS_PATCH.get();
     }
 }

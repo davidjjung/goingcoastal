@@ -1,4 +1,4 @@
-package com.davigj.going_coastal.core.other;
+package com.davigj.going_coastal.core.other.tags;
 
 import com.teamabnormals.blueprint.core.util.TagUtil;
 import net.minecraft.tags.TagKey;

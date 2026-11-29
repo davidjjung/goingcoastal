@@ -1,6 +1,6 @@
 package com.davigj.going_coastal.common.block;
 
-import com.davigj.going_coastal.core.other.GCBlockTags;
+import com.davigj.going_coastal.core.other.tags.GCBlockTags;
 import com.davigj.going_coastal.core.registry.GCBlocks;
 import com.davigj.going_coastal.core.registry.GCFeatures;
 import com.mojang.serialization.MapCodec;

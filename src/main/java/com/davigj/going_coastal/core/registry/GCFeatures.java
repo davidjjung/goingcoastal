@@ -163,11 +163,11 @@ public class GCFeatures {
                     new WeightedPlacedFeature(placedFeatures.getOrThrow(GCPlacedFeatures.FRUIT_CRABBY_CRABAPPLE_TREE), 0.35F),
                     new WeightedPlacedFeature(placedFeatures.getOrThrow(GCPlacedFeatures.CRABAPPLE_WITH_CRABGRASS), 0.15F)),
                     placedFeatures.getOrThrow(GCPlacedFeatures.FRUIT_CRABAPPLE_WITH_CRABGRASS_05)));
-            register(context, PATCH_COASTAL_CRABGRASS, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
-                    new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                            .add(GCBlocks.CRABGRASS.get().defaultBlockState(), 3)
-                            .add(GCBlocks.COASTAL_CRABGRASS.get().defaultBlockState(), 1).build())),
-                    List.of(Blocks.SAND, Blocks.DIRT, Blocks.GRASS_BLOCK, Blocks.GRAVEL), 128));
+            register(context, PATCH_COASTAL_CRABGRASS, Feature.RANDOM_PATCH, new RandomPatchConfiguration(120, 4, 3,
+                    PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(GCBlocks.COASTAL_CRABGRASS.get())),
+                            BlockPredicate.allOf(BlockPredicate.replaceable(),
+                                    BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(),
+                                            List.of(Blocks.SAND, Blocks.DIRT, Blocks.GRASS_BLOCK, Blocks.GRAVEL))))));
             register(context, PATCH_CRABGRASS, Feature.RANDOM_PATCH, new RandomPatchConfiguration(120, 5, 3,
                     PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(GCBlocks.CRABGRASS.get())),
                             BlockPredicate.allOf(BlockPredicate.replaceable(),
@@ -185,6 +185,7 @@ public class GCFeatures {
         }
     }
 
+
     public static final class Configs {
         private static final CrabgrassDecorator CRABGRASS;
         private static final CrabgrassPatchDecorator CRABGRASS_PATCH;
@@ -197,8 +198,10 @@ public class GCFeatures {
         public static final TreeConfiguration FRUIT_BABY_CRABBY_CRABAPPLE;
         public static final TreeConfiguration CRABAPPLE_WITH_CRABGRASS;
         public static final TreeConfiguration FRUIT_CRABAPPLE_WITH_CRABGRASS_05;
+
         public Configs() {
         }
+
         private static TreeConfiguration.TreeConfigurationBuilder createCrabapple() {
             return new TreeConfiguration.TreeConfigurationBuilder(
                     BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
@@ -213,15 +216,18 @@ public class GCFeatures {
         }
 
         static {
-            CRABGRASS = new CrabgrassDecorator(0.3F, new WeightedStateProvider(
+            CRABGRASS = new CrabgrassDecorator(
+                    0.3F,
+                    BlockStateProvider.simple(GCBlocks.CRABGRASS.get()),
+                    BlockStateProvider.simple(GCBlocks.COASTAL_CRABGRASS.get()));
+
+            CRABGRASS_PATCH = new CrabgrassPatchDecorator(
+                    BlockStateProvider.simple(GCBlocks.CRABGRASS.get()),
+                    BlockStateProvider.simple(GCBlocks.COASTAL_CRABGRASS.get()));
+
+            CRABAPPLES = new CrabapplesDecorator(0.15F, new WeightedStateProvider(
                     SimpleWeightedRandomList.<BlockState>builder()
-                            .add((GCBlocks.CRABGRASS.get()).defaultBlockState(), 3)
-                            .add((GCBlocks.COASTAL_CRABGRASS.get()).defaultBlockState(), 1).build()));
-            CRABGRASS_PATCH = new CrabgrassPatchDecorator(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                    .add((GCBlocks.CRABGRASS.get()).defaultBlockState(), 3).
-                    add((GCBlocks.COASTAL_CRABGRASS.get()).defaultBlockState(), 1).build()));
-            CRABAPPLES = new CrabapplesDecorator(0.15F, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                    .add((GCBlocks.CRABAPPLE_FRUIT_LEAVES.get()).defaultBlockState(), 3).build()));
+                            .add(GCBlocks.CRABAPPLE_FRUIT_LEAVES.get().defaultBlockState(), 3).build()));
 
             CRABAPPLE = createCrabapple().decorators(List.of(CRABGRASS)).build();
             FRUIT_CRABAPPLE_01 = createCrabapple().decorators(List.of(CRABGRASS, CRABAPPLES)).build();
@@ -233,4 +239,5 @@ public class GCFeatures {
             FRUIT_CRABAPPLE_WITH_CRABGRASS_05 = createCrabapple().decorators(List.of(CRABGRASS, CRABGRASS_PATCH, CRABAPPLES)).build();
         }
     }
+
 }

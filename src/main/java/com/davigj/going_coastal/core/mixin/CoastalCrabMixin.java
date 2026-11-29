@@ -1,6 +1,6 @@
 package com.davigj.going_coastal.core.mixin;
 
-import com.davigj.going_coastal.core.other.GCItemTags;
+import com.davigj.going_coastal.core.other.tags.GCItemTags;
 import com.davigj.going_coastal.core.registry.GCBlocks;
 import com.ninni.spawn.registry.SpawnTags;
 import com.ninni.spawn.server.entity.mob.arthropod.CoastalCrab;

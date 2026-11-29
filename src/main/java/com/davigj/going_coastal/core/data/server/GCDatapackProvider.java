@@ -19,7 +19,8 @@ public class GCDatapackProvider extends DatapackBuiltinEntriesProvider {
     }
 
     static {
-        BUILDER = (new RegistrySetBuilder()).add(Registries.CONFIGURED_FEATURE, GCFeatures.GCConfiguredFeatures::bootstrap).add(Registries.PLACED_FEATURE, GCFeatures.GCPlacedFeatures::bootstrap);
+        BUILDER = (new RegistrySetBuilder()).add(Registries.CONFIGURED_FEATURE,
+                GCFeatures.GCConfiguredFeatures::bootstrap).add(Registries.PLACED_FEATURE, GCFeatures.GCPlacedFeatures::bootstrap);
     }
 }
 

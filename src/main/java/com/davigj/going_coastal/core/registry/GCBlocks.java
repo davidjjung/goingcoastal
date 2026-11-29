@@ -50,7 +50,7 @@ public class GCBlocks {
         });
         CRABAPPLES = BLOCKS.createBlock("crabapples_fruit", () -> {
             return new CrabapplesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).randomTicks().instabreak()
-                    .sound(SoundType.AZALEA).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XYZ).dynamicShape());
+                    .sound(SoundType.AZALEA).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ).dynamicShape());
         });
         CRABAPPLE_LEAVES = BLOCKS.createBlock("crabapple_leaves", () -> {
             return new LeavesBlock(Blocks.AZALEA_LEAVES.properties());

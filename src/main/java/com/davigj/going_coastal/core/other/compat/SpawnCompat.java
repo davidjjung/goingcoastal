@@ -2,7 +2,7 @@ package com.davigj.going_coastal.core.other.compat;
 
 import com.davigj.going_coastal.common.block.CrabappleSaplingBlock;
 import com.davigj.going_coastal.core.mixin.ICrabAccessor;
-import com.davigj.going_coastal.core.other.GCItemTags;
+import com.davigj.going_coastal.core.other.tags.GCItemTags;
 import com.davigj.going_coastal.core.registry.GCBlocks;
 import com.ninni.spawn.registry.SpawnEntityType;
 import com.ninni.spawn.registry.SpawnSoundEvents;

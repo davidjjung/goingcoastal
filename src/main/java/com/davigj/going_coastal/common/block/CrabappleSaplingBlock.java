@@ -1,6 +1,6 @@
 package com.davigj.going_coastal.common.block;
 
-import com.davigj.going_coastal.core.other.GCBlockTags;
+import com.davigj.going_coastal.core.other.tags.GCBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.SaplingBlock;
