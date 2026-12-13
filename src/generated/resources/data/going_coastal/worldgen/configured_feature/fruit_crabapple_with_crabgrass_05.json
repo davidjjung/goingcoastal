@@ -16,7 +16,8 @@
             "Name": "going_coastal:crabgrass"
           }
         },
-        "probability": 0.3
+        "probability": 0.3,
+        "use_nearby_crabgrass": false
       },
       {
         "type": "going_coastal:crabgrass_patch",

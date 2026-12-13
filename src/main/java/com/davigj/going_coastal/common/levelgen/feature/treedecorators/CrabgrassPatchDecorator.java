@@ -31,15 +31,17 @@ public class CrabgrassPatchDecorator extends TreeDecorator {
     }
 
     public void place(TreeDecorator.Context context) {
-        WorldGenLevel level = (WorldGenLevel) context.level();
+        if (!(context.level() instanceof WorldGenLevel level)) return;
+
         RandomSource random = context.random();
         BlockPos pos = getLowestBlockPos(context.logs());
 
-        var biome = level.getBiome(pos);
-        BlockStateProvider provider = biome.is(GCBiomeTags.HAS_COASTAL_CRABGRASS_DECOR) ? this.coastalProvider : this.normalProvider;
+        BlockStateProvider provider = level.getBiome(pos).is(GCBiomeTags.HAS_COASTAL_CRABGRASS_DECOR)
+                ? this.coastalProvider : this.normalProvider;
 
         for (int j = 0; j < 84; ++j) {
-            BlockPos offsetPos = pos.offset(random.nextInt(6) - random.nextInt(6),
+            BlockPos offsetPos = pos.offset(
+                    random.nextInt(6) - random.nextInt(6),
                     random.nextInt(4) - random.nextInt(4),
                     random.nextInt(6) - random.nextInt(6));
 

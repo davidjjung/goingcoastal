@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "contents": [
+    {
+      "type": "entry",
+      "id": "going_coastal:crabgrass"
+    },
+    {
+      "type": "entry",
+      "id": "going_coastal:coastal_crabgrass"
+    }
+  ]
+}

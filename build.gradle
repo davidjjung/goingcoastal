@@ -48,19 +48,16 @@ dependencies {
     implementation "net.neoforged:neoforge:${project.neoforge}"
     implementation("maven.modrinth:blueprint:5JOCYuQM")
 
-    compileOnly("maven.modrinth:spawn-mod:OgmUYgeL")
-    compileOnly("maven.modrinth:teallib:lZTBRemW")
-    compileOnly("maven.modrinth:no-mans-land:rMdXmqSX")
-    compileOnly("maven.modrinth:biolith:byVGeYWw")
+    implementation("maven.modrinth:spawn-mod:OgmUYgeL")
+    implementation("maven.modrinth:teallib:lZTBRemW")
 
-    runtimeOnly("maven.modrinth:spawn-mod:OgmUYgeL")
-    runtimeOnly("maven.modrinth:teallib:lZTBRemW")
-    runtimeOnly("maven.modrinth:no-mans-land:rMdXmqSX")
+    runtimeOnly("maven.modrinth:no-mans-land:xEOvRePP")
     runtimeOnly("maven.modrinth:biolith:byVGeYWw")
-    runtimeOnly("maven.modrinth:field-guide:ho5SFnTM")
-    runtimeOnly("maven.modrinth:immersive-overlays:kDjRuKf1")
-    runtimeOnly("maven.modrinth:item-descriptions:3MvmAqB5")
+    runtimeOnly("maven.modrinth:field-guide:U4FczxFF")
+    runtimeOnly("maven.modrinth:immersive-overlays:G9Y9CxGY")
+    runtimeOnly("maven.modrinth:item-descriptions:OrkSfQ0u")
     runtimeOnly("maven.modrinth:farmers-delight:GbNuOZ4S")
+    runtimeOnly("maven.modrinth:brewin-and-chewin:MbcR48Ou")
 
 //    runtimeOnly("maven.modrinth:tree-physics:nRQrvQIW")
 //    runtimeOnly("maven.modrinth:sable:fg9dTRz9")

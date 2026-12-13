@@ -1,13 +1,16 @@
 package com.davigj.going_coastal.core.other.compat;
 
 import com.davigj.going_coastal.common.block.CrabappleSaplingBlock;
+import com.davigj.going_coastal.core.GoingCoastal;
 import com.davigj.going_coastal.core.mixin.ICrabAccessor;
 import com.davigj.going_coastal.core.other.tags.GCItemTags;
 import com.davigj.going_coastal.core.registry.GCBlocks;
+import com.ninni.spawn.Spawn;
 import com.ninni.spawn.registry.SpawnEntityType;
 import com.ninni.spawn.registry.SpawnSoundEvents;
 import com.ninni.spawn.registry.SpawnTags;
 import com.ninni.spawn.server.entity.mob.arthropod.CoastalCrab;
+import com.ninni.teallib.api.common.data.entityvariant.EntityVariantManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
@@ -35,9 +38,11 @@ import net.neoforged.neoforge.common.CommonHooks;
 
 import java.util.*;
 
+import static com.ninni.teallib.api.common.data.entityvariant.EntityVariantManager.*;
+
 public class SpawnCompat {
-    public static final ResourceLocation FRUITY = ResourceLocation.fromNamespaceAndPath("going_coastal", "fruity");
-    public static final ResourceLocation TRAITOR = ResourceLocation.fromNamespaceAndPath("spawn", "traitor");
+    public static final ResourceLocation FRUITY = ResourceLocation.fromNamespaceAndPath(GoingCoastal.MOD_ID, "fruity");
+    public static final ResourceLocation TRAITOR = ResourceLocation.fromNamespaceAndPath(Spawn.MOD_ID, "traitor");
 
     public static void addCrabs(List<BlockPos> potentialSpawns, WorldGenLevel level, RandomSource random, boolean baby) {
         Collections.shuffle(potentialSpawns, new Random(level.getSeed()));
@@ -50,9 +55,11 @@ public class SpawnCompat {
             CoastalCrab crab = SpawnEntityType.COASTAL_CRAB.get().create(level.getLevel());
             if (crab != null) {
                 crab.moveTo(spawnPos.getX() + 0.5D, spawnPos.getY(), spawnPos.getZ() + 0.5D, random.nextFloat() * 360.0F, 0.0F);
-                crab.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.NATURAL, null);
                 if (!baby) crab.bury();
                 crab.setBaby(baby);
+                crab.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.NATURAL, null);
+                EntityVariantManager.EntityVariantData data = getForEntityType(level.registryAccess(), crab.getType(), FRUITY);
+                applyVariantData(crab, level, data);
                 crab.setVariant(FRUITY);
                 level.addFreshEntity(crab);
                 spawnedCount++;
@@ -123,7 +130,11 @@ public class SpawnCompat {
         for (CoastalCrab crab : level.getEntitiesOfClass(CoastalCrab.class, new AABB(pos).inflate(8))) {
             if (crab.getVariant().equals(FRUITY) && !crab.isBaby() && mercy > 0 && !crab.isPregnant()) {
                 if (crab.isBuried()) crab.emerge(true);
-                crab.playSound((SoundEvent) SpawnSoundEvents.COASTAL_CRAB_IDLE.get(), 1.1F, crab.getVoicePitch() + 0.1F);
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.ANGRY_VILLAGER, crab.getX(),
+                            crab.getY() + 0.5, crab.getZ(), 3, 0.5, 0.5, 0.5, 0);
+                }
+                crab.playSound((SoundEvent) SpawnSoundEvents.COASTAL_CRAB_IDLE.get(), 2.2F, 1.2F);
                 crab.setTarget(target);
                 mercy--;
             }

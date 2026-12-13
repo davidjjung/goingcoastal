@@ -9,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.features.FeatureUtils;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
@@ -114,8 +113,8 @@ public class GCFeatures {
             register(context, CRABAPPLE_WITH_CRABGRASS, GCConfiguredFeatures.CRABAPPLE_WITH_CRABGRASS, List.of());
             register(context, FRUIT_CRABAPPLE_WITH_CRABGRASS_05, GCConfiguredFeatures.FRUIT_CRABAPPLE_WITH_CRABGRASS_05, List.of());
             register(context, TREES_COAST, GCConfiguredFeatures.TREES_COAST, VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(10), GCBlocks.CRABAPPLE_SAPLING.get()));
-            register(context, PATCH_CRABGRASS, GCConfiguredFeatures.PATCH_CRABGRASS, List.of(RarityFilter.onAverageOnceEvery(16), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome()));
-            register(context, PATCH_COASTAL_CRABGRASS, GCConfiguredFeatures.PATCH_COASTAL_CRABGRASS, List.of(RarityFilter.onAverageOnceEvery(16), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome()));
+            register(context, PATCH_CRABGRASS, GCConfiguredFeatures.PATCH_CRABGRASS, List.of(RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome()));
+            register(context, PATCH_COASTAL_CRABGRASS, GCConfiguredFeatures.PATCH_COASTAL_CRABGRASS, List.of(RarityFilter.onAverageOnceEvery(10), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome()));
         }
 
         public static ResourceKey<PlacedFeature> createKey(String name) {
@@ -143,6 +142,10 @@ public class GCFeatures {
         public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_COAST = createKey("trees_coast");
         public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CRABGRASS = createKey("patch_crabgrass");
         public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_COASTAL_CRABGRASS = createKey("patch_coastal_crabgrass");
+        public static final ResourceKey<ConfiguredFeature<?, ?>> COASTAL_CRABAPPLE = createKey("coastal_crabapple");
+        public static final ResourceKey<ConfiguredFeature<?, ?>> COASTAL_FRUIT_CRABAPPLE_01 = createKey("coastal_fruit_crabapple_01");
+        public static final ResourceKey<ConfiguredFeature<?, ?>> COASTAL_BABY_CRABBY_CRABAPPLE = createKey("coastal_baby_crabby_crabapple");
+        public static final ResourceKey<ConfiguredFeature<?, ?>> COASTAL_FRUIT_BABY_CRABBY_CRABAPPLE = createKey("coastal_fruit_baby_crabby_crabapple");
 
         public GCConfiguredFeatures() {
         }
@@ -159,9 +162,9 @@ public class GCFeatures {
             register(context, CRABAPPLE_WITH_CRABGRASS, GCFeatures.CRABAPPLE_TREE.get(), Configs.CRABAPPLE_WITH_CRABGRASS);
             register(context, FRUIT_CRABAPPLE_WITH_CRABGRASS_05, GCFeatures.FRUIT_CRABAPPLE_WITH_CRABGRASS_05.get(), Configs.FRUIT_CRABAPPLE_WITH_CRABGRASS_05);
             register(context, TREES_COAST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                    new WeightedPlacedFeature(placedFeatures.getOrThrow(GCPlacedFeatures.CRABBY_CRABAPPLE_TREE), 0.25F),
+                    new WeightedPlacedFeature(placedFeatures.getOrThrow(GCPlacedFeatures.CRABBY_CRABAPPLE_TREE), 0.4F),
                     new WeightedPlacedFeature(placedFeatures.getOrThrow(GCPlacedFeatures.FRUIT_CRABBY_CRABAPPLE_TREE), 0.35F),
-                    new WeightedPlacedFeature(placedFeatures.getOrThrow(GCPlacedFeatures.CRABAPPLE_WITH_CRABGRASS), 0.15F)),
+                    new WeightedPlacedFeature(placedFeatures.getOrThrow(GCPlacedFeatures.CRABAPPLE_WITH_CRABGRASS), 0.1F)),
                     placedFeatures.getOrThrow(GCPlacedFeatures.FRUIT_CRABAPPLE_WITH_CRABGRASS_05)));
             register(context, PATCH_COASTAL_CRABGRASS, Feature.RANDOM_PATCH, new RandomPatchConfiguration(120, 4, 3,
                     PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(GCBlocks.COASTAL_CRABGRASS.get())),
@@ -188,6 +191,7 @@ public class GCFeatures {
 
     public static final class Configs {
         private static final CrabgrassDecorator CRABGRASS;
+        private static final CrabgrassDecorator SAPLING_CRABGRASS;
         private static final CrabgrassPatchDecorator CRABGRASS_PATCH;
         private static final CrabapplesDecorator CRABAPPLES;
         public static final TreeConfiguration CRABAPPLE;
@@ -216,10 +220,11 @@ public class GCFeatures {
         }
 
         static {
-            CRABGRASS = new CrabgrassDecorator(
-                    0.3F,
-                    BlockStateProvider.simple(GCBlocks.CRABGRASS.get()),
-                    BlockStateProvider.simple(GCBlocks.COASTAL_CRABGRASS.get()));
+            CRABGRASS = new CrabgrassDecorator(0.3F, BlockStateProvider.simple(GCBlocks.CRABGRASS.get()),
+                BlockStateProvider.simple(GCBlocks.COASTAL_CRABGRASS.get()), false);
+
+            SAPLING_CRABGRASS = new CrabgrassDecorator(0.3F, BlockStateProvider.simple(GCBlocks.CRABGRASS.get()),
+                    BlockStateProvider.simple(GCBlocks.COASTAL_CRABGRASS.get()), true);
 
             CRABGRASS_PATCH = new CrabgrassPatchDecorator(
                     BlockStateProvider.simple(GCBlocks.CRABGRASS.get()),
@@ -229,12 +234,15 @@ public class GCFeatures {
                     SimpleWeightedRandomList.<BlockState>builder()
                             .add(GCBlocks.CRABAPPLE_FRUIT_LEAVES.get().defaultBlockState(), 3).build()));
 
-            CRABAPPLE = createCrabapple().decorators(List.of(CRABGRASS)).build();
-            FRUIT_CRABAPPLE_01 = createCrabapple().decorators(List.of(CRABGRASS, CRABAPPLES)).build();
+            CRABAPPLE = createCrabapple().decorators(List.of(SAPLING_CRABGRASS)).build();
+            FRUIT_CRABAPPLE_01 = createCrabapple().decorators(List.of(SAPLING_CRABGRASS, CRABAPPLES)).build();
+
             CRABBY_CRABAPPLE = createCrabapple().decorators(List.of(CRABGRASS, CRABGRASS_PATCH)).build();
             FRUIT_CRABBY_CRABAPPLE = createCrabapple().decorators(List.of(CRABGRASS, CRABGRASS_PATCH, CRABAPPLES)).build();
-            BABY_CRABBY_CRABAPPLE = createCrabapple().decorators(List.of(CRABGRASS)).build();
-            FRUIT_BABY_CRABBY_CRABAPPLE = createCrabapple().decorators(List.of(CRABGRASS, CRABAPPLES)).build();
+
+            BABY_CRABBY_CRABAPPLE = createCrabapple().decorators(List.of(SAPLING_CRABGRASS)).build();
+            FRUIT_BABY_CRABBY_CRABAPPLE = createCrabapple().decorators(List.of(SAPLING_CRABGRASS, CRABAPPLES)).build();
+
             CRABAPPLE_WITH_CRABGRASS = createCrabapple().decorators(List.of(CRABGRASS, CRABGRASS_PATCH)).build();
             FRUIT_CRABAPPLE_WITH_CRABGRASS_05 = createCrabapple().decorators(List.of(CRABGRASS, CRABGRASS_PATCH, CRABAPPLES)).build();
         }

@@ -18,13 +18,15 @@ import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.IShearable;
 
 public class CrabgrassBlock extends BushBlock implements IShearable, BonemealableBlock {
     public static final MapCodec<CrabgrassBlock> CODEC = simpleCodec(CrabgrassBlock::new);
-    protected static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0);
+    protected static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 6.0, 14.0);
+    protected static final VoxelShape COASTAL_SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 10.0, 14.0);
 
     public CrabgrassBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -35,7 +37,9 @@ public class CrabgrassBlock extends BushBlock implements IShearable, Bonemealabl
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        VoxelShape shape = state.is(GCBlocks.CRABGRASS) ? SHAPE : COASTAL_SHAPE;
+        Vec3 offset = state.getOffset(level, pos);
+        return shape.move(offset.x, offset.y, offset.z);
     }
 
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {

@@ -6,9 +6,13 @@
   "block.going_coastal.crabapple_sapling": "Crabapple Sapling",
   "block.going_coastal.potted_crabapple_sapling": "Potted Crabapple Sapling",
   "block.going_coastal.crabgrass": "Crabgrass",
+  "lore.going_coastal.crabgrass": "A block that spreads quickly when placed next to Crabapple Saplings.",
   "block.going_coastal.coastal_crabgrass": "Coastal Crabgrass",
+  "lore.going_coastal.coastal_crabgrass": "A block that spreads quickly when placed next to Crabapple Saplings.",
   "item.going_coastal.crabapples": "Crabapples",
-  "item.going_coastal.crabapple_jam_bottle": "Bottle of Crabapple Jam",
+  "item.going_coastal.crabapple_jam": "Crabapple Jam",
+
+  "variant.going_coastal.coastal_crab.fruity": "Fruity",
 
   "fieldguide.entity.spawn.coastal_crab.going_coastal:fruity.description" : "A neutral mob found on beaches that can shoot Bubbles and bury itself. Fits in a Bucket. \n\nThis variant fiercely defends crabapple trees, depending on their fruit and saplings to breed.",
   "fieldguide.entity.spawn.coastal_crab.spawn:traitor.description" : "A neutral mob found in coastal regions that can shoot Bubbles and bury itself. Fits in a Bucket. \n\nThis variant occasionally displays hostile behavior towards Villagers.",

@@ -9,6 +9,7 @@ import static com.davigj.going_coastal.core.GoingCoastal.MOD_ID;
 public class GCBlockTags {
     public static final TagKey<Block> CRABGRASS_MAY_PLACE_ON = blockTag("crabgrass_may_place_on");
     public static final TagKey<Block> CRABAPPLE_SAPLING_MAY_PLACE_ON = blockTag("crabapple_sapling_may_place_on");
+    public static final TagKey<Block> FRUITY_CRABS_PROTECT = blockTag("fruity_crabs_protect");
 
     public GCBlockTags() {
     }

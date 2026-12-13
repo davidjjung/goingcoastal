@@ -3,9 +3,12 @@
     "#minecraft:is_beach",
     "#minecraft:is_deep_ocean",
     "#minecraft:is_ocean",
-    "#c:is_stony_shore",
     {
       "id": "spawn:deep_warm_ocean",
+      "required": false
+    },
+    {
+      "id": "#c:is_stony_shore",
       "required": false
     },
     {
